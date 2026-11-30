@@ -1,5 +1,5 @@
-import ClientCinemaSection from "@/components/ClientCinemaSection";
-import ClientTicketsSection from "@/components/ClientTicketsSection";
+import ClientCinemaSection from "@/components/client/ClientCinemaSection";
+import ClientTicketsSection from "@/components/client/ClientTicketsSection";
 
 export default function ClientePage() {
     return (

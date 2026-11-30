@@ -80,3 +80,23 @@ export async function createCinema(cinemaData: {
         }
     });
 }
+
+export async function createCinemaForOwner(userId: string, cinemaData: {
+  cinemaName: string;
+  cnpj: string;
+  address: string;
+  city: string;
+  state: StateUF;
+}) {
+    const { cinemaName, cnpj, address, city, state } = cinemaData;
+    return prisma.cinema.create({
+      data: {
+        name: cinemaName,
+        cnpj,
+        address,
+        city,
+        state,
+        owner: { connect: { id: userId } },
+      },
+  });
+}

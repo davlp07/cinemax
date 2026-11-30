@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import LocalSearch from "@/components/LocalSearch";
+import LocalSearch from "@/components/client/LocalSearch";
 import { getCinemasByCity } from "@/core/actions/cinema.action";
 
 const CINEMAS_PER_PAGE = 4;

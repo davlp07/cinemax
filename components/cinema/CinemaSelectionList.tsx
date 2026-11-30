@@ -5,7 +5,7 @@ import { selectCinema } from "@/core/actions/cinema.action";
 
 const CINEMAS_PER_PAGE = 4;
 
-type Cinema = {
+interface Cinema {
     id: string;
     name: string;
     address: string;
@@ -13,7 +13,7 @@ type Cinema = {
     state: string;
 };
 
-type CinemaSelectionListProps = {
+interface CinemaSelectionListProps {
     cinemas: Cinema[];
     currentCinemaId?: string;
 };
@@ -85,7 +85,7 @@ export default function CinemaSelectionList({
                             onClick={() => setCurrentPage(page)}
                             aria-current={currentPage === page ? "page" : undefined}
                             aria-label={`Página ${page}`}
-                            className={`h-9 min-w-9 rounded-lg border px-3 text-sm font-semibold transition-colors ${
+                            className={`cursor-pointer h-9 min-w-9 rounded-lg border px-3 text-sm font-semibold transition-colors ${
                                 currentPage === page
                                     ? "border-yellow-500 bg-yellow-500 text-slate-900"
                                     : "border-slate-700 text-slate-300 hover:border-yellow-500 hover:text-yellow-400"

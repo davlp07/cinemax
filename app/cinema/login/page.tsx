@@ -5,7 +5,7 @@ import { useSession } from "next-auth/react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { ownerLogin, registerCinema } from "@/core/actions/cinema.action";
 import { StateUF } from "@/app/generated/prisma/enums";
-import CinemaForm from "@/components/CinemaForm";
+import CinemaForm from "@/components/cinema/CinemaForm";
 import toast from 'react-hot-toast';
 
 

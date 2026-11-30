@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSession, signOut } from 'next-auth/react'; 
-import LogoutModal from '../LogoutModal';
+import LogoutModal from '../common/LogoutModal';
 
 import { FaCartShopping, FaUser } from "react-icons/fa6";
 import { FaQuestionCircle } from "react-icons/fa";

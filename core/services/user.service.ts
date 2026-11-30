@@ -36,3 +36,20 @@ export async function findTicketsByUserId(userId: string) {
         throw new Error("Failed to fetch tickets");
     }
 }
+
+export async function findNameByUserId(userId: string) {
+    try {
+        const user = await prisma.user.findUnique({
+            where: {
+                id: userId
+            },
+            select: {
+                name: true
+            }
+        });
+        return user?.name;
+    } catch (error) {
+        console.error("Error fetching user name:", error);
+        throw new Error("Failed to fetch user name");
+    }
+}

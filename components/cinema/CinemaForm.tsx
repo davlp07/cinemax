@@ -1,8 +1,28 @@
 import { useState } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 import { StateUF } from '@/app/generated/prisma/enums';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export default function CinemaForm({ props }: { props: any }) {
+interface CinemaFormProps {
+    ownerName: string;
+    setOwnerName: Dispatch<SetStateAction<string>>;
+    isFixedOwnerName?: boolean;
+    cinemaName: string;
+    setCinemaName: Dispatch<SetStateAction<string>>;
+    cnpj: string;
+    setCnpj: Dispatch<SetStateAction<string>>;
+    address: string;
+    setAddress: Dispatch<SetStateAction<string>>;
+    city: string;
+    setCity: Dispatch<SetStateAction<string>>;
+    state: StateUF;
+    setState: Dispatch<SetStateAction<StateUF>>;
+}
+
+interface CinemaFormComponentProps {
+    props: CinemaFormProps;
+}
+
+export default function CinemaForm({ props }: CinemaFormComponentProps) {
     const [cep, setCep] = useState("");
 
     const handleCepChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -37,6 +57,8 @@ export default function CinemaForm({ props }: { props: any }) {
                     className="input-field"
                     value={props.ownerName} 
                     onChange={(e) => props.setOwnerName(e.target.value)} 
+                    required
+                    disabled={props.isFixedOwnerName}
                 />
             </div>
 
@@ -49,6 +71,7 @@ export default function CinemaForm({ props }: { props: any }) {
                     className="input-field"
                     value={props.cinemaName} 
                     onChange={(e) => props.setCinemaName(e.target.value)} 
+                    required
                 />
             </div>
 
@@ -61,6 +84,7 @@ export default function CinemaForm({ props }: { props: any }) {
                     className="input-field"
                     value={props.cnpj} 
                     onChange={(e) => props.setCnpj(e.target.value)} 
+                    required
                 />
             </div>
 
@@ -86,6 +110,7 @@ export default function CinemaForm({ props }: { props: any }) {
                     className="input-field"
                     value={props.address} 
                     onChange={(e) => props.setAddress(e.target.value)} 
+                    required
                 />
             </div>
 
@@ -98,6 +123,7 @@ export default function CinemaForm({ props }: { props: any }) {
                     className="input-field"
                     value={props.city} 
                     onChange={(e) => props.setCity(e.target.value)} 
+                    required
                 />
             </div>
 

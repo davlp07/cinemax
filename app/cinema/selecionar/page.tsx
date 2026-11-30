@@ -1,6 +1,6 @@
 import { auth } from "@/auth";
 import { ACTIVE_CINEMA_COOKIE, findCinemasByOwnerId } from "@/core/services/cinema.service";
-import CinemaSelectionList from "@/components/CinemaSelectionList";
+import CinemaSelectionList from "@/components/cinema/CinemaSelectionList";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";

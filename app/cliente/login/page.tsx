@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-import GoogleLogin from "@/components/GoogleLogin";
+import GoogleLogin from "@/components/common/GoogleLogin";
 import { login, register } from "@/core/actions/login.action";
 import toast from 'react-hot-toast';
 
