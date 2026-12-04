@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# 🎬 Cinemax
 
-First, run the development server:
+> 🚧 **Status do Projeto:** Em desenvolvimento
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Plataforma web full-stack para gestão de cinemas e venda de ingressos, com portais separados para **clientes** e **administradores de cinema**[cite: 7].
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Tecnologias Utilizadas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* **Front-end & Full-Stack:** Next.js (App Router), React, TypeScript, Tailwind CSS
+* **Back-end & Banco de Dados:** Prisma ORM, MySQL
+* **Autenticação:** NextAuth.js (Credenciais e Google OAuth)
+* **Infraestrutura:** Docker[cite: 7]
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## ✨ Funcionalidades Implementadas (Até o momento)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* **Autenticação e Controle de Acesso (RBAC):** Fluxos separados de login e proteção de rotas via middleware para clientes (`/cliente`) e administradores (`/cinema`)[cite: 7].
+* **Gestão de Cinemas:** Criação, listagem e seleção de unidades de cinema (`CinemaForm`, `CinemaSelectionList`, `CinemaSelector`)[cite: 7].
+* **Estrutura de Salas:** Base para configuração e gerenciamento de salas de exibição (`Rooms`)[cite: 7].
+* **Portal do Cliente:** Busca local de cinemas, visualização de sessões e seção de ingressos (`ClientCinemaSection`, `ClientTicketsSection`)[cite: 7].
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 📂 Estrutura do Projeto
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+├── app/
+│   ├── api/auth/        # Rotas de autenticação (NextAuth)
+│   ├── cinema/          # Portal administrativo (login, criar, selecionar)
+│   └── cliente/         # Portal do cliente (login, visualização)
+├── components/
+│   ├── cinema/          # Componentes de gestão de cinema e salas
+│   ├── client/          # Componentes de busca e ingressos do cliente
+│   ├── common/          # Componentes compartilhados (Login Google, Modais)
+│   └── layout/          # Menu, Providers e navegação
+├── core/
+│   ├── actions/         # Server Actions (cinema, login, room, user)
+│   └── services/        # Regras de negócio e acesso a dados
+├── prisma/              # Schema e configuração do banco de dados
+└── utils/               # Validadores e funções auxiliares
+```[cite: 7]
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## ⚙️ Como Rodar Localmente
+
+1. **Clone o repositório:**
+   ```bash
+   git clone [https://github.com/davlp07/cinemax.git](https://github.com/davlp07/cinemax.git)
+   cd cinemax
