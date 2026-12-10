@@ -14,7 +14,12 @@ export default async function CinemaSelector() {
 
     const cinemas = await findCinemasByOwnerId(ownerId);
     const activeCinemaId = (await cookies()).get(ACTIVE_CINEMA_COOKIE)?.value;
-    const currentCinema = cinemas.find((cinema) => cinema.id === activeCinemaId) ?? cinemas[0];
+
+    if (cinemas.length > 0 && !cinemas.some((cinema) => cinema.id === activeCinemaId)) {
+        redirect("/api/cinema/active?returnTo=%2Fcinema");
+    }
+
+    const currentCinema = cinemas.find((cinema) => cinema.id === activeCinemaId);
 
     if (!currentCinema) {
         return <p>Nenhum cinema está vinculado a esta conta.</p>;

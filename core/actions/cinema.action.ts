@@ -9,6 +9,7 @@ import {
     findCinemasByCity,
     findCinemasByOwnerId,
     createCinemaForOwner,
+    findCinemaDataById
 } from "../services/cinema.service";
 import { cnpjValidator } from "@/utils/validators";
 import { revalidatePath } from "next/cache";
@@ -80,7 +81,7 @@ export async function selectCinema(formData: FormData) {
 
     const cinema = await findCinemaByOwnerId(ownerId, cinemaId);
     if (!cinema) {
-        throw new Error("Este cinema não pertence à sua conta.");
+        throw new Error("Cinema não encontrado para o usuário.");
     }
 
     const cookieStore = await cookies();
@@ -222,4 +223,28 @@ export async function registerCinemaForCurrentUser(cinemaName: string, cnpj: str
         }
         throw new Error("Não foi possível cadastrar o cinema.", { cause: error });
     }
+}
+
+export async function getCinemaData(cinemaId: string) {
+    const session = await auth();
+    const ownerId = session?.user?.id;
+
+    if (!ownerId) {
+        throw new Error("Usuário não autenticado.");
+    }
+
+    if (session.user.role !== "CINEMA_ADMIN") {
+        throw new Error("Acesso não autorizado.");
+    }
+
+    if (!cinemaId.trim()) {
+        throw new Error("ID do cinema inválido.");
+    }
+
+    const cinema = await findCinemaByOwnerId(ownerId, cinemaId);
+    if (!cinema) {
+        throw new Error("Cinema não encontrado para o usuário.");
+    }
+
+    return findCinemaDataById(cinema.id);
 }
