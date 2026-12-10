@@ -20,7 +20,16 @@ export default auth((req) => {
 
     /* ----- Regras para quando usuario estiver LOGADO ----- */
     
-    const role = (req.auth?.user as { role: string })?.role || "CLIENTE";
+    const role = (req.auth?.user as { role?: string })?.role;
+
+    if (pathname === "/") {
+        if (role === "CINEMA_ADMIN") {
+            return Response.redirect(new URL("/cinema", req.url));
+        }
+        if (role === "CLIENT") {
+            return Response.redirect(new URL("/cliente", req.url));
+        }
+    }
 
     if (!role && isProtectedRoute && !isPublicRoute) {
         return Response.redirect(new URL("/", req.url)); 

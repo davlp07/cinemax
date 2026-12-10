@@ -60,24 +60,24 @@ export default function LocalSearch({ onCityFound, SearchError }: LocalSearchPro
     };
 
     return (
-        <div className="fixed top-[19vh] flex flex-col gap-2 w-full max-w-lg">
-            <div className="flex gap-2">
-                <input 
-                    type="text" 
-                    placeholder="Pesquise pelo nome ou CEP de sua cidade" 
-                    className="input-field flex-grow"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
-                />
-                <button 
-                    onClick={handleSearch}
-                    disabled={loading}
-                    className="py-2 px-6 bg-yellow-500 hover:bg-yellow-400 text-slate-900 font-bold rounded-lg transition-colors disabled:opacity-50"
-                >
-                    {loading ? "Buscando..." : "Buscar"}
-                </button>
-            </div>
+        <div className="flex min-w-0 items-center gap-2">
+            <input
+                id="cinema-city-search"
+                type="text"
+                placeholder="Cidade ou CEP"
+                className="min-w-0 flex-1 rounded-lg border border-slate-500 bg-slate-950 px-3 py-1.5 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
+            />
+            <button
+                type="button"
+                onClick={handleSearch}
+                disabled={loading}
+                className="shrink-0 rounded-lg bg-yellow-500 px-3 py-1.5 text-sm font-bold text-slate-900 transition-colors hover:bg-yellow-400 disabled:opacity-50"
+            >
+                {loading ? "Buscando..." : "Buscar"}
+            </button>
         </div>
     );
 }

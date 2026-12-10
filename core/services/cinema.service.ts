@@ -9,10 +9,18 @@ export async function findCinemaById(id: string) {
   return await prisma.cinema.findUnique({ where: { id } });
 }
 
+/* ----- Função usada para validar se o cinema existe e pertence ao proprietário ----- */
 export async function findCinemaByOwnerId(ownerId: string, cinemaId: string) {
   return prisma.cinema.findFirst({
     where: { id: cinemaId, owner_id: ownerId },
     select: { id: true },
+  });
+}
+
+export async function findCinemaDataById(id: string) {
+  return await prisma.cinema.findUnique({
+    where: { id },
+    select: { id: true, name: true, cnpj: true, address: true, city: true, state: true },
   });
 }
 

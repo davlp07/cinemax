@@ -101,11 +101,11 @@ export default function Menu() {
 
                         {(isLoggedIn) && role === 'CINEMA_ADMIN' && (
                             <>
-                                <Link href="/admin" className="link-menu fade-element delay-200" aria-label="Meu Cinema">
+                                <Link href="/cinema/meucinema" className="link-menu fade-element delay-200" aria-label="Meu Cinema">
                                     <GiTheater className="h-5 w-5 flex-shrink-0" />
                                     <span className="text-lg font-medium">Meu Cinema</span>
                                 </Link>
-                                <Link href="/sessoes" className="link-menu fade-element delay-300" aria-label="Filmes">
+                                <Link href="/cinema/sessoes" className="link-menu fade-element delay-300" aria-label="Filmes">
                                     <GiFilmProjector className="h-5 w-5 flex-shrink-0" />
                                     <span className="text-lg font-medium">Filmes e Sessões</span>
                                 </Link>
