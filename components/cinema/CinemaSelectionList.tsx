@@ -38,7 +38,7 @@ export default function CinemaSelectionList({
                     return (
                         <li
                             key={cinema.id}
-                            className="flex flex-col gap-4 rounded-lg border border-red-500/40 bg-slate-800 p-4 shadow-md sm:flex-row sm:items-center sm:justify-between"
+                            className="flex flex-col gap-4 rounded-lg border border-red-500/40 bg-[var(--surface)] p-4 shadow-md sm:flex-row sm:items-center sm:justify-between"
                         >
                             <div className="min-w-0 border-l-2 border-red-500/60 pl-3">
                                 <h2 className="text-lg font-semibold text-slate-50">{cinema.name}</h2>

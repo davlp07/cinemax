@@ -38,15 +38,15 @@ export default function ClientTicketsSection() {
     }, [userId]);
 
     return (
-        <section className="user-section h-full w-full justify-start md:h-full md:w-2/5">
-            <h2 className="fixed top-[19vh] mb-6 text-center text-xl font-bold">Meus Ingressos</h2>
+        <section className="user-section w-full max-w-5xl justify-start">
+            <h2 className="mb-4 w-full text-left text-xl font-bold">Meus Ingressos</h2>
             {userId ? (
                 <div className="w-full">
                     {tickets.length > 0 ? (
                         <>
                             <ul className="grid grid-cols-1 gap-4">
                                 {visibleTickets.map((ticket) => (
-                                    <li key={ticket.id} className="rounded-lg border border-slate-600 p-4">
+                                    <li key={ticket.id} className="rounded-2xl border border-white/10 bg-[var(--surface)] p-5 shadow-lg">
                                         <h3 className="text-lg font-bold">{ticket.session.movie.title}</h3>
                                         <p className="text-slate-300">
                                             Horário de início: {ticket.session.start_time.toDateString()}
@@ -112,7 +112,9 @@ export default function ClientTicketsSection() {
                     ) : ticketErrorMessage ? (
                         <p className="text-center text-red-500">{ticketErrorMessage}</p>
                     ) : (
-                        <p className="text-slate-500 text-lg text-center">Você não possui ingressos.</p>
+                        <p className="rounded-2xl border border-white/10 bg-[var(--surface)] px-4 py-8 text-center text-slate-400">
+                            Você não possui ingressos.
+                        </p>
                     )}
                 </div>
             ) : (

@@ -131,7 +131,7 @@ export default function CinemaForm({ props }: CinemaFormComponentProps) {
                 <label className="label-inpt">Estado</label>
                 <select 
                     name="state" 
-                    className="input-field bg-slate-800 text-slate-50"
+                    className="input-field bg-[var(--surface)] text-slate-50"
                     value={props.state} 
                     onChange={(e) => props.setState(e.target.value as StateUF)}
                 >

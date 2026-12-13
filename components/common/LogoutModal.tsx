@@ -25,7 +25,7 @@ export default function LogoutModal({ isOpen, onClose, onConfirm }: LogoutModalP
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
             {/* Modal responsivo: maior no mobile (90vw) e controlado em telas maiores */}
-            <div className="bg-slate-800 border border-slate-700 rounded-2xl shadow-2xl p-8 md:p-10 w-[90vw] md:w-[60vw] lg:w-[40vw] max-w-2xl min-h-[35vh] flex flex-col justify-center animate-in fade-in zoom-in duration-200">
+            <div className="bg-[var(--surface)] border border-slate-700 rounded-2xl shadow-2xl p-8 md:p-10 w-[90vw] md:w-[60vw] lg:w-[40vw] max-w-2xl min-h-[35vh] flex flex-col justify-center animate-in fade-in zoom-in duration-200">
                 <h3 className="text-2xl md:text-3xl font-bold text-slate-50 mb-6">
                     Sair da conta?
                 </h3>

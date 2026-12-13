@@ -26,12 +26,12 @@ export default async function CinemaSelector() {
     }
 
     return (
-        <section className="flex w-full mb-6 max-w-3xl flex-col gap-4 rounded-lg border border-red-500/40 bg-slate-800 p-4 shadow-md sm:flex-row sm:items-center sm:justify-between">
+        <section className="mb-6 flex w-full max-w-3xl flex-col gap-4 rounded-2xl border border-white/10 bg-[var(--surface)] p-5 shadow-lg sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
                 <h1 className="text-xs font-bold uppercase tracking-[0.18em] text-yellow-400">
                     Cinema atual
                 </h1>
-                <div className="mt-2 border-l-2 border-red-500/60 pl-3">
+                <div className="mt-2 border-l-2 border-amber-400/60 pl-3">
                     <h2 className="text-lg font-semibold text-slate-50">{currentCinema.name}</h2>
                     <p className="mt-1 text-sm text-slate-300">{currentCinema.address.length <= 40
                     ? currentCinema.address
@@ -42,13 +42,13 @@ export default async function CinemaSelector() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                 <Link
                     href="/cinema/selecionar"
-                    className="shrink-0 self-start rounded-md border border-yellow-400/50 bg-yellow-400/10 px-4 py-2 font-semibold text-yellow-400 transition-all duration-200 hover:-translate-y-0.5 hover:border-yellow-300 hover:bg-yellow-400 hover:text-slate-900 hover:shadow-lg hover:shadow-yellow-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400 sm:self-center"
+                    className="shrink-0 self-start rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 sm:self-center"
                 >
                     Trocar de cinema
                 </Link>
                 <Link
                     href="/cinema/criar"
-                    className="shrink-0 self-start rounded-md border border-green-500/50 bg-green-500/10 px-4 py-2 font-semibold text-green-500 transition-all duration-200 hover:-translate-y-0.5 hover:border-green-400 hover:bg-green-500 hover:text-slate-900 hover:shadow-lg hover:shadow-green-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-500 sm:self-center"
+                    className="shrink-0 self-start rounded-lg bg-amber-400 px-4 py-2 text-sm font-bold text-slate-950 transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:self-center"
                 >
                     Criar novo cinema
                 </Link>

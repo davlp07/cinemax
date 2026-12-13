@@ -32,8 +32,8 @@ export default async function MeuCinemaPage() {
             aria-labelledby="cinema-details-title"
             className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-8"
         >
-            <div className="overflow-hidden rounded-2xl border border-slate-700 bg-slate-800 shadow-xl">
-                <header className="flex flex-col gap-5 border-b border-slate-700 bg-gradient-to-r from-slate-800 to-slate-800/70 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div className="overflow-hidden rounded-2xl border border-slate-700 bg-[var(--surface)] shadow-xl">
+                <header className="flex flex-col gap-5 border-b border-slate-700 bg-[var(--surface)] px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
                     <div>
                         <p className="text-xs font-bold uppercase tracking-[0.18em] text-yellow-400">
                             Meu cinema
@@ -57,7 +57,7 @@ export default async function MeuCinemaPage() {
                 </header>
 
                 <dl className="grid gap-4 p-6 sm:grid-cols-2 sm:p-8">
-                    <div className="rounded-xl border border-slate-700 bg-slate-900/50 p-4 sm:col-span-2">
+                    <div className="rounded-xl border border-slate-700 bg-[var(--surface)] p-4 sm:col-span-2">
                         <dt className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                             Endereço
                         </dt>
@@ -66,7 +66,7 @@ export default async function MeuCinemaPage() {
                         </dd>
                     </div>
 
-                    <div className="rounded-xl border border-slate-700 bg-slate-900/50 p-4">
+                    <div className="rounded-xl border border-slate-700 bg-[var(--surface)] p-4">
                         <dt className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                             Cidade
                         </dt>
@@ -75,7 +75,7 @@ export default async function MeuCinemaPage() {
                         </dd>
                     </div>
 
-                    <div className="rounded-xl border border-slate-700 bg-slate-900/50 p-4">
+                    <div className="rounded-xl border border-slate-700 bg-[var(--surface)] p-4">
                         <dt className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                             Estado
                         </dt>
@@ -84,7 +84,7 @@ export default async function MeuCinemaPage() {
                         </dd>
                     </div>
 
-                    <div className="rounded-xl border border-slate-700 bg-slate-900/50 p-4 sm:col-span-2">
+                    <div className="rounded-xl border border-slate-700 bg-[var(--surface)] p-4 sm:col-span-2">
                         <dt className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                             CNPJ
                         </dt>
@@ -96,7 +96,7 @@ export default async function MeuCinemaPage() {
             </div>
         </section>
     ) : (
-        <p className="mx-auto mt-8 w-full max-w-5xl rounded-xl border border-red-500/40 bg-slate-800 p-6 text-slate-300">
+        <p className="mx-auto mt-8 w-full max-w-5xl rounded-xl border border-red-500/40 bg-[var(--surface)] p-6 text-slate-300">
             Cinema não encontrado.
         </p>
     );

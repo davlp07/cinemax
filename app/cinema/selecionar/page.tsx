@@ -29,7 +29,7 @@ export default async function SelectCinemaPage() {
             </header>
 
             {cinemas.length === 0 ? (
-                <p className="rounded-lg border border-red-500/40 bg-slate-800 p-4 text-slate-300">
+                <p className="rounded-lg border border-red-500/40 bg-[var(--surface)] p-4 text-slate-300">
                     Nenhum cinema está vinculado a esta conta.
                 </p>
             ) : (

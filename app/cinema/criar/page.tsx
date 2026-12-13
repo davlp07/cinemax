@@ -69,9 +69,9 @@ export default function CreateCinemaPage() {
     };
 
     return (
-        <div className="flex min-h-[calc(100dvh-5rem)] flex-col items-center justify-center gap-6 bg-slate-900 p-4">
+        <div className="flex min-h-[calc(100dvh-5rem)] flex-col items-center justify-center gap-6 bg-[var(--background)] p-4">
             {ownerName ? (
-                <div className="flex w-full max-w-2xl flex-col gap-5 rounded-lg bg-slate-800 p-6 sm:p-8">
+                <div className="flex w-full max-w-2xl flex-col gap-5 rounded-lg bg-[var(--surface)] p-6 sm:p-8">
                     <h1 className="text-center text-2xl font-bold text-slate-50 sm:text-3xl">Criar novo cinema</h1>
                     <p className="mx-auto max-w-lg text-center text-sm leading-6 text-slate-300 mb-4 sm:text-base">
                         Preencha as informações abaixo para criar um novo cinema. Após a criação, você poderá gerenciar salas, filmes e sessões.
@@ -88,11 +88,11 @@ export default function CreateCinemaPage() {
                     </form>
                 </div>
             ) : loading ? (
-                <div className="flex w-full max-w-2xl flex-col gap-3 rounded-lg bg-slate-800 p-6 sm:p-8">
+                <div className="flex w-full max-w-2xl flex-col gap-3 rounded-lg bg-[var(--surface)] p-6 sm:p-8">
                     <h1 className="text-center text-2xl font-bold text-slate-50">Buscando usuário...</h1>
                 </div>
             ) : (
-                <div className="flex w-full max-w-2xl flex-col gap-3 rounded-lg bg-slate-800 p-6 sm:p-8">
+                <div className="flex w-full max-w-2xl flex-col gap-3 rounded-lg bg-[var(--surface)] p-6 sm:p-8">
                     <h1 className="text-center text-2xl font-bold text-slate-50">Usuário não encontrado</h1>
                     <p className="text-center text-slate-300">Por favor, faça login para criar um cinema.</p>
                 </div>

@@ -40,17 +40,17 @@ export default function Menu() {
 
     return (
         <>
-        <header className="fixed top-0 left-0 z-50 w-full bg-slate-900 text-slate-50 shadow-md">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header className="fixed top-0 left-0 z-50 w-full border-b border-white/5 bg-[#0c0d0e] text-slate-50 shadow-lg shadow-black/20">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-4">
                 <div className="flex h-20 items-center justify-between">
                     <div className="flex-shrink-0 flex items-center">
                         <Link href="/" aria-label="Cinemax Logo">
                             <Image 
                                 src="/text_logo.png" 
                                 alt="Cinemax Logo" 
-                                width={128} 
-                                height={40} 
-                                className="h-10 w-auto object-contain" 
+                                width={256}
+                                height={48}
+                                className="h-auto w-[185px] object-contain"
                             />
                         </Link>
                     </div>
@@ -127,7 +127,7 @@ export default function Menu() {
                     <div className="flex items-center md:hidden">
                         <button 
                             onClick={() => setIsOpen(!isOpen)}
-                            className="inline-flex items-center justify-center rounded-md p-6 pr-2 text-slate-300 hover:bg-slate-800 hover:text-white focus:outline-none"
+                            className="inline-flex items-center justify-center rounded-md p-6 pr-2 text-slate-300 hover:bg-[var(--surface)] hover:text-white focus:outline-none"
                         >
                             <span className="sr-only">Abrir menu principal</span>
                             <div className={`transform transition-transform duration-300 ${isOpen ? 'rotate-90' : 'rotate-0'}`}>

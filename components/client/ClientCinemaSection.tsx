@@ -75,20 +75,29 @@ export default function ClientCinemaSection() {
     };
 
     return (
-        <section className="user-section h-full w-full justify-start md:h-full md:w-3/5">
-            <div className="mx-auto -mt-2 mb-4 w-full max-w-2xl rounded-xl border border-slate-600 bg-slate-800/90 p-3 shadow-md">
+        <section className="user-section w-full justify-start">
+            <h1 className="mb-6 w-full text-center text-lg font-semibold text-slate-100">
+                Encontre cinemas perto de você
+            </h1>
+            <div className="mx-auto -mt-2 mb-4 w-full max-w-5xl rounded-2xl border border-white/10 bg-[var(--surface)] p-4 shadow-lg">
                 <div className={`grid grid-cols-1 gap-3 ${cinemas.length > 0 && !isLoading ? "md:grid-cols-5" : ""}`}>
                     <div className={`min-w-0 ${cinemas.length > 0 && !isLoading ? "md:col-span-2" : ""}`}>
-                        <label
-                            htmlFor="cinema-city-search"
-                            className="mb-1 block text-sm font-medium text-slate-100"
-                        >
-                            Cidade ou CEP
-                        </label>
-                        <LocalSearch onCityFound={handleCityFound} SearchError={handleSearchError} />
+                        <div className="mb-2 flex items-center justify-between gap-2">   
+                            <label
+                                htmlFor="cinema-city-search"
+                                className="mb-1 block text-sm font-medium text-slate-100"
+                            >
+                                Cidade ou CEP
+                            </label>
+                        </div>
+                        <LocalSearch
+                            onCityFound={handleCityFound}
+                            SearchError={handleSearchError}
+                            foundCity={foundCity}
+                        />
                     </div>
                     {cinemas.length > 0 && !isLoading && (
-                        <div className="min-w-0 md:col-span-3">
+                        <div className="min-w-0 ml-4 md:col-span-3">
                             <div className="mb-1 flex items-center justify-between gap-2">
                                 <label
                                     htmlFor="cinema-address-filter"
@@ -102,7 +111,7 @@ export default function ClientCinemaSection() {
                                         setIsNameQuery(!isNameQuery);
                                         setFilterQuery("");
                                     }}
-                                    className={`${filterQuery ? "hidden" : "inline-flex"} shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md border border-slate-600 bg-slate-700/50 px-2 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-yellow-500/60 hover:bg-yellow-500/10 hover:text-yellow-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400`}
+                                    className={`${filterQuery ? "hidden" : "inline-flex"} shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-amber-400/50 hover:bg-amber-400/10 hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400`}
                                 >
                                     <span>
                                         {isNameQuery ? "Trocar para endereço" : "Trocar para nome"}
@@ -126,7 +135,7 @@ export default function ClientCinemaSection() {
                                         setCurrentPage(1);
                                     }}
                                     placeholder={isNameQuery ? "Digite o nome do cinema" : "Digite o endereço do cinema"}
-                                    className="min-w-0 flex-1 rounded-lg border border-slate-500 bg-slate-950 px-3 py-1.5 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20"
+                                    className="min-w-0 flex-1 rounded-lg border border-white/10 bg-[var(--surface)] px-3 py-2 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
                                 />
                                 {filterQuery && (
                                     <button
@@ -135,7 +144,7 @@ export default function ClientCinemaSection() {
                                             setFilterQuery("");
                                             setCurrentPage(1);
                                         }}
-                                        className="shrink-0 rounded-lg px-2 py-1.5 text-sm font-medium text-slate-400 transition hover:bg-slate-800 hover:text-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
+                                        className="shrink-0 rounded-lg px-2 py-1.5 text-sm font-medium text-slate-400 transition hover:bg-white/[0.06] hover:text-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                                     >
                                         Limpar
                                     </button>
@@ -154,21 +163,21 @@ export default function ClientCinemaSection() {
                 {foundCity && (
                     <div className="text-center text-slate-300">
                         <h2 className="mb-8 text-xl font-bold">
-                            Cinemas em <span className="text-yellow-500">{foundCity}</span>
+                            Cinemas em                             <span className="text-amber-400">{foundCity}</span>
                         </h2>
                         {isLoading ? (
                             <p className="text-slate-500">Carregando...</p>
                         ) : filteredCinemas.length > 0 ? (
                             <>
-                                <ul className="mx-auto grid w-full max-w-2xl grid-cols-1 gap-3 text-left md:grid-cols-2">
+                                <ul className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 text-left md:grid-cols-2 lg:grid-cols-3">
                                     {cinemaSlots.map((cinema, index) => (
                                         <li
                                             key={cinema?.id ?? `empty-slot-${index}`}
                                             aria-hidden={cinema ? undefined : true}
-                                            className="h-40 w-full md:w-80"
+                                            className="min-h-40 w-full"
                                         >
                                             {cinema && (
-                                                <div className="group flex h-full flex-col rounded-xl border border-slate-700 bg-slate-800 p-5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:border-yellow-500 hover:shadow-lg">
+                                                <div className="group flex h-full flex-col rounded-2xl border border-white/10 bg-[var(--surface)] p-5 shadow-lg transition-colors hover:border-amber-400/40">
                                                     <div className="min-h-0 flex-1 overflow-hidden">
                                                         <h3 className="mb-2 break-words text-lg font-semibold text-slate-50">
                                                             {cinema.name}
